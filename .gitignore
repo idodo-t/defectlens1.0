@@ -7,3 +7,4 @@ data/
 *.ckpt
 *.pth
 .DS_Store
+.venv313/
