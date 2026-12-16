@@ -6,14 +6,14 @@ import time
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
-from api.config import CATEGORIES, DEFAULT_THRESHOLD, MAX_UPLOAD_BYTES, VERSION
-from api.predictor import Predictor
+from api.config import DEFAULT_THRESHOLD, MAX_UPLOAD_BYTES, VERSION
+from api.predictor import build_predictor
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("defectlens")
 
 app = FastAPI(title="DefectLens", version=VERSION)
-predictor = Predictor()
+predictor = build_predictor()
 ALLOWED_TYPES = {"image/jpeg", "image/png"}
 
 
@@ -24,7 +24,7 @@ def health():
 
 @app.get("/models")
 def models():
-    return {"models": [{"name": predictor.name, "categories": CATEGORIES}]}
+    return {"models": [{"name": predictor.name, "categories": predictor.categories}]}
 
 
 @app.post("/predict")
@@ -33,8 +33,8 @@ async def predict(
     category: str = Form("bottle"),
     threshold: float | None = Form(None),
 ):
-    if category not in CATEGORIES:
-        raise HTTPException(400, f"Catégorie inconnue. Choix : {CATEGORIES}")
+    if category not in predictor.categories:
+        raise HTTPException(400, f"Catégorie non disponible. Choix : {predictor.categories}")
     if file.content_type not in ALLOWED_TYPES:
         raise HTTPException(400, "Format non accepté : utilisez JPG ou PNG.")
     data = await file.read()
@@ -55,8 +55,10 @@ async def predict(
     thr = DEFAULT_THRESHOLD if threshold is None else threshold
     buffer = io.BytesIO()
     overlay.save(buffer, format="PNG")
-    logger.info("predict category=%s score=%.3f ms=%d", category, score, elapsed_ms)
+    logger.info("predict model=%s category=%s score=%.3f ms=%d",
+                predictor.name, category, score, elapsed_ms)
     return {
+        "model": predictor.name,
         "decision": "anomalie" if score >= thr else "saine",
         "score": round(score, 4),
         "threshold": thr,

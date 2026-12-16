@@ -8,3 +8,4 @@ data/
 *.pth
 .DS_Store
 .venv313/
+tmp_predict/
