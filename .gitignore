@@ -1,11 +1,11 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 .venv/
+.venv313/
 .env
 .ipynb_checkpoints/
 data/
 *.ckpt
 *.pth
-.DS_Store
-.venv313/
 tmp_predict/
+.DS_Store

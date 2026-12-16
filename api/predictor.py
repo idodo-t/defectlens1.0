@@ -88,6 +88,11 @@ class PatchCorePredictor:
         amap = p.anomaly_map[0].detach().cpu().numpy()
         return score, make_overlay(img, amap)
 
+    def warmup(self):
+        dummy = Image.new("RGB", (256, 256), (128, 128, 128))
+        for category in self.categories:
+            self.predict(dummy, category)
+
 
 def build_predictor():
     if BACKEND == "stub":

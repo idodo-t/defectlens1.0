@@ -7,3 +7,4 @@ DEFAULT_THRESHOLD = float(os.getenv("THRESHOLD", "0.5"))
 CATEGORIES = ["bottle", "screw", "transistor", "carpet"]
 MODELS_DIR = Path(os.getenv("MODELS_DIR", "models/patchcore"))
 BACKEND = os.getenv("MODEL_BACKEND", "auto")  # auto | patchcore | stub
+WARMUP = os.getenv("WARMUP", "1") == "1"

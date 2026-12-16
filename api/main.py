@@ -1,4 +1,5 @@
 ﻿import base64
+from contextlib import asynccontextmanager
 import io
 import logging
 import time
@@ -6,14 +7,25 @@ import time
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
-from api.config import DEFAULT_THRESHOLD, MAX_UPLOAD_BYTES, VERSION
+from api.config import DEFAULT_THRESHOLD, MAX_UPLOAD_BYTES, VERSION, WARMUP
 from api.predictor import build_predictor
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("defectlens")
 
-app = FastAPI(title="DefectLens", version=VERSION)
 predictor = build_predictor()
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    if WARMUP and hasattr(predictor, "warmup"):
+        logger.info("Prechauffage des modeles...")
+        predictor.warmup()
+        logger.info("Modeles prets.")
+    yield
+
+
+app = FastAPI(title="DefectLens", version=VERSION, lifespan=lifespan)
 ALLOWED_TYPES = {"image/jpeg", "image/png"}
 
 
