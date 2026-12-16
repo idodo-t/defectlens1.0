@@ -3,6 +3,8 @@ uvicorn
 python-multipart
 pillow
 numpy
+requests
+streamlit
 httpx
 pytest
 flake8

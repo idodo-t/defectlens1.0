@@ -41,8 +41,18 @@ class PatchCorePredictor:
         self.models_dir = Path(models_dir)
         self.categories = [c for c in CATEGORIES
                            if (self.models_dir / f"{c}.ckpt").exists()]
-        self.ready = bool(self.categories)
         self._cache = {}
+        self._loaded = set()
+        self.dependency_error = None
+        try:
+            # Check the complete import path at startup. Having checkpoint files
+            # alone does not mean this backend can actually run in the active venv.
+            from anomalib.data import PredictDataset  # noqa: F401
+            from anomalib.engine import Engine  # noqa: F401
+            from anomalib.models import Patchcore  # noqa: F401
+        except (ImportError, ModuleNotFoundError) as exc:
+            self.dependency_error = str(exc)
+        self.ready = bool(self.categories) and self.dependency_error is None
 
     def _get(self, category):
         if category not in self._cache:
@@ -54,17 +64,25 @@ class PatchCorePredictor:
         return self._cache[category]
 
     def predict(self, img, category):
+        if self.dependency_error:
+            raise RuntimeError(
+                "Dépendances PatchCore manquantes. Installez-les avec "
+                ".\\.venv313\\Scripts\\python.exe -m pip install -r requirements-ml.txt"
+            ) from None
         from anomalib.data import PredictDataset
 
         model, engine = self._get(category)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "input.png"
             img.save(path)
+            ckpt = None if category in self._loaded else str(
+                self.models_dir / f"{category}.ckpt")
             preds = engine.predict(
                 model=model,
                 dataset=PredictDataset(path=str(path)),
-                ckpt_path=str(self.models_dir / f"{category}.ckpt"),
+                ckpt_path=ckpt,
             )
+            self._loaded.add(category)
         p = preds[0]
         score = float(min(max(float(p.pred_score.reshape(-1)[0]), 0.0), 1.0))
         amap = p.anomaly_map[0].detach().cpu().numpy()
@@ -75,6 +93,8 @@ def build_predictor():
     if BACKEND == "stub":
         return StubPredictor()
     patchcore = PatchCorePredictor(MODELS_DIR)
-    if BACKEND == "patchcore" or patchcore.ready:
+    if BACKEND == "patchcore":
+        return patchcore
+    if patchcore.ready:
         return patchcore
     return StubPredictor()

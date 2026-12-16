@@ -49,7 +49,11 @@ async def predict(
         raise HTTPException(400, "Image illisible ou corrompue.")
 
     start = time.perf_counter()
-    score, overlay = predictor.predict(img.convert("RGB"), category)
+    try:
+        score, overlay = predictor.predict(img.convert("RGB"), category)
+    except RuntimeError as exc:
+        logger.exception("Échec de la prédiction")
+        raise HTTPException(503, str(exc)) from exc
     elapsed_ms = round((time.perf_counter() - start) * 1000)
 
     thr = DEFAULT_THRESHOLD if threshold is None else threshold

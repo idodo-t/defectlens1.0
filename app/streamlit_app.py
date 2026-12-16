@@ -52,12 +52,20 @@ footer { visibility:hidden; }
 )
 
 @st.cache_data(ttl=30)
+def _fetch_categories():
+    resp = requests.get(f"{API_URL}/models", timeout=5)
+    resp.raise_for_status()
+    models = resp.json().get("models", [])
+    if not models:
+        raise ValueError("L’API n’a annoncé aucun modèle.")
+    return models[0].get("categories", [])
+
+
 def get_categories():
     try:
-        resp = requests.get(f"{API_URL}/models", timeout=5)
-        resp.raise_for_status()
-        return resp.json()["models"][0]["categories"], None
-    except Exception as exc:
+        return _fetch_categories(), None
+    except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
+        # Do not cache a connection failure; the UI recovers as soon as the API returns.
         return [], str(exc)
 
 
@@ -83,7 +91,7 @@ st.markdown('<div class="hero-title">La précision au cœur<br>de chaque inspect
 st.markdown('<div class="hero-copy">Analysez vos pièces en quelques secondes. L’intelligence artificielle détecte les anomalies et les localise avec une carte de chaleur explicite.</div>', unsafe_allow_html=True)
 
 if error:
-    st.error(f"Impossible de charger les catégories depuis l’API ({API_URL}). Lancez le service avec `uvicorn api.main:app`. Détail : {error}")
+    st.error(f"Impossible de charger les catégories depuis l’API ({API_URL}). Lancez le service depuis la racine du projet avec `.\\.venv313\\Scripts\\python.exe -m uvicorn api.main:app --reload`. Détail : {error}")
     st.stop()
 
 st.markdown('<div class="panel"><div class="panel-title">Nouvelle inspection</div><div class="panel-sub">Importez une image nette de votre pièce pour lancer le contrôle.</div>', unsafe_allow_html=True)
