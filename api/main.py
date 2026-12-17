@@ -1,8 +1,8 @@
-﻿import base64
-from contextlib import asynccontextmanager
+import base64
 import io
 import logging
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError

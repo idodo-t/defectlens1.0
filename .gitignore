@@ -9,3 +9,4 @@ data/
 *.pth
 tmp_predict/
 .DS_Store
+*.log

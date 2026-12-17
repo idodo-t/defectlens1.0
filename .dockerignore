@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.venv313
+__pycache__
+*.pyc
+models
+results
+notebooks
+docs
+tests
+scripts
+tmp_predict

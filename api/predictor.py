@@ -1,5 +1,6 @@
 ﻿import tempfile
 from pathlib import Path
+import uuid
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -72,8 +73,10 @@ class PatchCorePredictor:
         from anomalib.data import PredictDataset
 
         model, engine = self._get(category)
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "input.png"
+        input_dir = Path(__file__).resolve().parents[1] / "tmp_predict"
+        input_dir.mkdir(exist_ok=True)
+        path = input_dir / f"input-{uuid.uuid4().hex}.png"
+        try:
             img.save(path)
             ckpt = None if category in self._loaded else str(
                 self.models_dir / f"{category}.ckpt")
@@ -83,6 +86,8 @@ class PatchCorePredictor:
                 ckpt_path=ckpt,
             )
             self._loaded.add(category)
+        finally:
+            path.unlink(missing_ok=True)
         p = preds[0]
         score = float(min(max(float(p.pred_score.reshape(-1)[0]), 0.0), 1.0))
         amap = p.anomaly_map[0].detach().cpu().numpy()
