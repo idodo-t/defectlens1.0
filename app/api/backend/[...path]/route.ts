@@ -36,7 +36,7 @@ async function postRoute(request: NextRequest, context: { params: Promise<{ path
   try { form = await request.formData(); } catch { return NextResponse.json({ detail: "Requête d’inspection invalide." }, { status: 400 }); }
   const image = form.get("file");
   const category = form.get("category");
-  const threshold = form.get("threshold");
+  const thresholdRaw = Number(form.get("threshold")); const threshold = Number.isFinite(thresholdRaw) && thresholdRaw > 0 ? String(thresholdRaw) : null;
   if (!(image instanceof File)) return NextResponse.json({ detail: "Sélectionnez une image à inspecter." }, { status: 400 });
   if (image.size === 0) return NextResponse.json({ detail: "Le fichier sélectionné est vide." }, { status: 400 });
   if (image.size > maxBytes) return NextResponse.json({ detail: "Image trop volumineuse (maximum 10 Mo)." }, { status: 413 });

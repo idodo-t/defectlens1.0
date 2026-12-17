@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Activity, ArrowUpRight, BarChart3, Boxes, ChevronDown, CircleHelp, Clock3, Command, LayoutDashboard, Menu, Settings2, ShieldCheck, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { WelcomeScreen } from "@/components/welcome-screen";
 
 const navigation = [
   { label: "Vue d’ensemble", href: "/", icon: LayoutDashboard },
@@ -16,7 +17,37 @@ const navigation = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [gate, setGate] = useState<"checking" | "welcome" | "app">(() => pathname === "/" ? "checking" : "app");
+  const enteredThisRuntime = useRef(false);
   useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (enteredThisRuntime.current) {
+      setGate("app");
+      return;
+    }
+    let alreadySeen = false;
+    try { alreadySeen = window.sessionStorage.getItem("dl_welcome_seen") === "1"; } catch { /* Storage may be unavailable in private browsing. */ }
+    if (alreadySeen) {
+      enteredThisRuntime.current = true;
+      setGate("app");
+    } else if (pathname !== "/") {
+      // Deep links must open their requested page directly, without a welcome redirect.
+      try { window.sessionStorage.setItem("dl_welcome_seen", "1"); } catch { /* Keep this visit usable when storage is unavailable. */ }
+      enteredThisRuntime.current = true;
+      setGate("app");
+    } else {
+      setGate("welcome");
+    }
+  }, [pathname]);
+
+  function enterApplication() {
+    try { window.sessionStorage.setItem("dl_welcome_seen", "1"); } catch { /* The app remains usable if session storage is blocked. */ }
+    enteredThisRuntime.current = true;
+    setGate("app");
+  }
+
+  if (gate === "checking") return <div className="welcome-check" aria-label="Chargement de DefectLens" />;
+  if (gate === "welcome") return <WelcomeScreen onEnter={enterApplication} />;
 
   const navContent = (
     <>
@@ -43,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="main-frame">
       <header className="topbar"><button className="mobile-menu-button" onClick={() => setMenuOpen(true)} aria-label="Ouvrir le menu"><Menu size={20} /></button><div className="breadcrumbs"><span>DefectLens</span><span className="crumb-slash">/</span><span className="crumb-current">{navigation.find((item) => item.href !== "/" && pathname.startsWith(item.href))?.label || (pathname.startsWith("/results") ? "Résultat" : pathname.startsWith("/settings") ? "Paramètres" : "Vue d’ensemble")}</span></div><div className="topbar-actions"><span className="environment-pill"><span /> Environnement local</span><div className="topbar-divider" /><button className="command-button" type="button" aria-label="Raccourcis clavier"><Command size={14} /><span>K</span></button><button className="icon-button" aria-label="Activité"><Activity size={17} /><i /></button><div className="topbar-avatar">DL</div></div></header>
       <main className="page-content" key={pathname}>{children}</main>
-      <footer className="app-footer"><span>DEFECTLENS 2.0</span><span>Les inspections sont stockées localement sur cet appareil.</span></footer>
+      <footer className="app-footer"><span>DEFECTLENS 1.0</span><span>Les inspections sont stockées localement sur cet appareil.</span></footer>
     </div>
   </div>;
 }

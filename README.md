@@ -1,4 +1,4 @@
-# DefectLens 2.0
+# DefectLens 1.0
 
 Plateforme d’inspection visuelle industrielle construite autour de l’API FastAPI et du modèle PatchCore existants. L’interface Next.js apporte un espace de supervision, un parcours d’inspection, une comparaison visuelle des résultats, un historique local et des analyses calculées à partir des inspections réelles.
 
@@ -12,6 +12,12 @@ Plateforme d’inspection visuelle industrielle construite autour de l’API Fas
 - `Dockerfile.web` : conteneur Next.js.
 
 Le frontend appelle FastAPI via `/api/backend/*` sur le serveur Next.js. La variable serveur `DEFECTLENS_API_URL` configure FastAPI ; elle n’est pas exposée au navigateur. Sa valeur locale par défaut est `http://127.0.0.1:8000`.
+
+## Écran d’accueil et déploiement
+
+Le logo et les icônes fournis se trouvent sous `public/brand/`. Le splash s’affiche une fois par session à l’ouverture de `/`. Une URL interne ouverte directement conserve sa route et affiche la page demandée sans redirection.
+
+En production, définir `NEXT_PUBLIC_SITE_URL` avec l’origine publique du site, par exemple `https://inspection.example.com`, afin que les URLs Open Graph soient absolues et correctes. Cette valeur est injectée au build de l’image Next.js. Avec Docker Compose, la définir dans `.env` avant `docker compose build web`. Définir aussi `DEFECTLENS_API_URL` côté serveur Next.js avec une URL FastAPI joignable depuis le serveur Next.js (par exemple le nom DNS interne du service dans Docker). Ne pas conserver les valeurs `localhost` de développement en production. Le navigateur appelle le proxy Next.js ; FastAPI n’a donc pas besoin d’autoriser le domaine frontend par CORS pour ce parcours.
 
 ## Démarrage local
 
@@ -27,7 +33,7 @@ Dans un premier terminal, démarrer FastAPI avec le même environnement Python q
 .\.venv313\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Dans un second terminal, démarrer DefectLens 2.0 :
+Dans un second terminal, démarrer DefectLens 1.0 :
 
 ```powershell
 npm run dev

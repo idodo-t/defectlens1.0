@@ -17,8 +17,8 @@ export default function SettingsPage() {
   const [records, setRecords] = useState<InspectionRecord[]>([]);
   const [message, setMessage] = useState("");
   useEffect(() => {
-    const saved = Number(localStorage.getItem(THRESHOLD_KEY));
-    if (Number.isFinite(saved) && saved >= 0 && saved <= 1) setThreshold(saved);
+    const rawSaved = localStorage.getItem(THRESHOLD_KEY); const saved = rawSaved === null ? NaN : Number(rawSaved);
+    if (Number.isFinite(saved) && saved > 0 && saved <= 1) setThreshold(saved);
     getInspections().then(setRecords).catch(() => setRecords([]));
     Promise.all([fetch("/api/backend/health", { cache: "no-store" }), fetch("/api/backend/models", { cache: "no-store" })]).then(async ([healthResponse, modelResponse]) => {
       if (!healthResponse.ok || !modelResponse.ok) throw new Error("API hors ligne");
