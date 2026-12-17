@@ -2,6 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 .venv313/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
 .env
 .ipynb_checkpoints/
 data/
