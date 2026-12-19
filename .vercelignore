@@ -1,0 +1,12 @@
+/api
+/models
+/notebooks
+/results
+/scripts
+/tests
+/docs
+/requirements.txt
+/Dockerfile
+/Dockerfile.app
+/Dockerfile.web
+/.flake8
