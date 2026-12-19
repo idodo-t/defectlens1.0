@@ -7,9 +7,7 @@ const maxBytes = 10 * 1024 * 1024;
 function backendUrl(request: NextRequest, path: string[]): URL | null {
   const endpoint = path.join("/");
   if (!(["health", "models", "predict", "method", "evaluate"] as string[]).includes(endpoint)) return null;
-  const base = process.env.DEFECTLENS_API_URL || process.env.API_URL || "";
-  if (!base) return null;
-  if (/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(`${base.replace(/\/+$/, "")}/`)) return null;
+  const base = process.env.DEFECTLENS_API_URL || process.env.API_URL || "http://127.0.0.1:8000";
   try {
     const baseUrl = new URL(base);
     const host = request.headers.get("host");
