@@ -56,3 +56,19 @@ Les prédictions, scores, seuils, durées et superpositions affichés proviennen
 L’API actuelle ne fournit aucune route ni base de données d’historique. Pour un historique partagé ou une traçabilité multi-utilisateur, ajouter ultérieurement des tables PostgreSQL et des routes FastAPI de persistance avec des règles de rétention adaptées, sans modifier le contrat de prédiction existant.
 
 Les images sont limitées à PNG/JPEG et 10 Mo, puis transmises au proxy Next.js et à FastAPI. La variable de configuration du backend reste côté serveur.
+
+## Évaluation scientifique reproductible
+
+- `GET /method` décrit les limites du dataset, le prétraitement réellement déclaré, l’absence d’augmentation et les limites de la carte de chaleur.
+- `POST /evaluate` calcule précision, rappel, spécificité, F1, exactitude, matrice de confusion, courbe ROC et AUROC à partir de labels et de scores réels fournis par le client.
+- `python scripts/check_samples.py --root <dossier_images>` exécute les images d’échantillonnage, calcule les métriques réelles, puis écrit `evaluation.json`, `evaluation.csv` et `evaluation.md`.
+
+Le script attend une arborescence `<catégorie>/<saine|anomalie>/<image>` ou `<catégorie>/<nom>.png`. Pour les anciens dossiers, les noms commençant par `good_` sont considérés sains et les autres noms anormaux.
+
+Pour consolider les résultats déjà générés sur Kaggle :
+
+```powershell
+.\.venv313\Scripts\python.exe scripts\analyze_existing_results.py --threshold 0.5
+```
+
+Le rapport utilise les CSV présents dans `docs/analyse`, notamment `predictions_test.csv` et `synthese.csv`. Il produit une matrice de confusion, les métriques image, les faux positifs/négatifs et les indicateurs pixel/PRO disponibles.

@@ -24,6 +24,10 @@ class StubPredictor:
     name = "stub-v0"
     ready = True
     categories = list(CATEGORIES)
+    model_version = "1.0.0"
+
+    def checkpoint_for(self, category):
+        return f"{category}.ckpt"
 
     def predict(self, img, category):
         gray = img.convert("L").resize((256, 256))
@@ -37,6 +41,7 @@ class StubPredictor:
 
 class PatchCorePredictor:
     name = "patchcore"
+    model_version = "1.0.0"
 
     def __init__(self, models_dir):
         self.models_dir = Path(models_dir)
@@ -63,6 +68,11 @@ class PatchCorePredictor:
             root = Path(tempfile.gettempdir()) / "defectlens_engine" / category
             self._cache[category] = (Patchcore(), Engine(default_root_dir=str(root)))
         return self._cache[category]
+
+    def checkpoint_for(self, category):
+        if category not in self.categories:
+            raise ValueError(f"Catégorie non disponible : {category}")
+        return f"{category}.ckpt"
 
     def predict(self, img, category):
         if self.dependency_error:

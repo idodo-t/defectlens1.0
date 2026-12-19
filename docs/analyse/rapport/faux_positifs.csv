@@ -1,0 +1,7 @@
+﻿category,image,type,label,prediction,score,surface_pct,mask_lost
+screw,/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/022.png,good,saine,anomalie,0.5807392597198486,0.0,False
+screw,/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/027.png,good,saine,anomalie,0.5261740684509277,0.0,False
+screw,/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/035.png,good,saine,anomalie,0.7113513350486755,0.0,False
+screw,/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/038.png,good,saine,anomalie,0.5149456262588501,0.0,False
+transistor,/kaggle/input/datasets/ipythonx/mvtec-ad/transistor/test/good/014.png,good,saine,anomalie,0.8075220584869385,0.0,False
+carpet,/kaggle/input/datasets/ipythonx/mvtec-ad/carpet/test/good/006.png,good,saine,anomalie,0.5091673731803894,0.0,False

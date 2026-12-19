@@ -1,0 +1,975 @@
+{
+  "threshold": 0.5,
+  "sample_count": 507,
+  "category_count": 6,
+  "categories": [
+    "bottle",
+    "capsule",
+    "carpet",
+    "leather",
+    "screw",
+    "transistor"
+  ],
+  "metrics": {
+    "threshold": 0.5,
+    "accuracy": 0.9506903353057199,
+    "precision": 0.9828080229226361,
+    "recall": 0.9475138121546961,
+    "specificity": 0.9586206896551724,
+    "f1": 0.9648382559774964,
+    "confusion_matrix": {
+      "tp": 343,
+      "fp": 6,
+      "tn": 139,
+      "fn": 19
+    }
+  },
+  "auc": 0.9860544865688703,
+  "roc": [
+    {
+      "threshold": 0.0,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.01,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.02,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.03,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.04,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.05,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.06,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.07,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.08,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.09,
+      "fpr": 1.0,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.1,
+      "fpr": 0.993103448275862,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.11,
+      "fpr": 0.9724137931034482,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.12,
+      "fpr": 0.9517241379310345,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.13,
+      "fpr": 0.9517241379310345,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.14,
+      "fpr": 0.9379310344827586,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.15,
+      "fpr": 0.9241379310344827,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.16,
+      "fpr": 0.8896551724137931,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.17,
+      "fpr": 0.8482758620689655,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.18,
+      "fpr": 0.8344827586206897,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.19,
+      "fpr": 0.7793103448275862,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.2,
+      "fpr": 0.7586206896551724,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.21,
+      "fpr": 0.7379310344827587,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.22,
+      "fpr": 0.7241379310344828,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.23,
+      "fpr": 0.7241379310344828,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.24,
+      "fpr": 0.7103448275862069,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.25,
+      "fpr": 0.7103448275862069,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.26,
+      "fpr": 0.7034482758620689,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.27,
+      "fpr": 0.6827586206896552,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.28,
+      "fpr": 0.6689655172413793,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.29,
+      "fpr": 0.6344827586206897,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.3,
+      "fpr": 0.6137931034482759,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.31,
+      "fpr": 0.593103448275862,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.32,
+      "fpr": 0.5793103448275863,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.33,
+      "fpr": 0.5448275862068965,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.34,
+      "fpr": 0.5103448275862069,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.35,
+      "fpr": 0.4896551724137931,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.36,
+      "fpr": 0.46206896551724136,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.37,
+      "fpr": 0.4413793103448276,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.38,
+      "fpr": 0.3931034482758621,
+      "tpr": 1.0
+    },
+    {
+      "threshold": 0.39,
+      "fpr": 0.31724137931034485,
+      "tpr": 0.9972375690607734
+    },
+    {
+      "threshold": 0.4,
+      "fpr": 0.3103448275862069,
+      "tpr": 0.9972375690607734
+    },
+    {
+      "threshold": 0.41,
+      "fpr": 0.27586206896551724,
+      "tpr": 0.9917127071823204
+    },
+    {
+      "threshold": 0.42,
+      "fpr": 0.23448275862068965,
+      "tpr": 0.9861878453038674
+    },
+    {
+      "threshold": 0.43,
+      "fpr": 0.2206896551724138,
+      "tpr": 0.9834254143646409
+    },
+    {
+      "threshold": 0.44,
+      "fpr": 0.1793103448275862,
+      "tpr": 0.9834254143646409
+    },
+    {
+      "threshold": 0.45,
+      "fpr": 0.16551724137931034,
+      "tpr": 0.9806629834254144
+    },
+    {
+      "threshold": 0.46,
+      "fpr": 0.12413793103448276,
+      "tpr": 0.9779005524861878
+    },
+    {
+      "threshold": 0.47,
+      "fpr": 0.1103448275862069,
+      "tpr": 0.9723756906077348
+    },
+    {
+      "threshold": 0.48,
+      "fpr": 0.06896551724137931,
+      "tpr": 0.9696132596685083
+    },
+    {
+      "threshold": 0.49,
+      "fpr": 0.05517241379310345,
+      "tpr": 0.9530386740331491
+    },
+    {
+      "threshold": 0.5,
+      "fpr": 0.041379310344827586,
+      "tpr": 0.9475138121546961
+    },
+    {
+      "threshold": 0.51,
+      "fpr": 0.034482758620689655,
+      "tpr": 0.9392265193370166
+    },
+    {
+      "threshold": 0.52,
+      "fpr": 0.027586206896551724,
+      "tpr": 0.93646408839779
+    },
+    {
+      "threshold": 0.53,
+      "fpr": 0.020689655172413793,
+      "tpr": 0.9088397790055248
+    },
+    {
+      "threshold": 0.54,
+      "fpr": 0.020689655172413793,
+      "tpr": 0.9060773480662984
+    },
+    {
+      "threshold": 0.55,
+      "fpr": 0.020689655172413793,
+      "tpr": 0.8977900552486188
+    },
+    {
+      "threshold": 0.56,
+      "fpr": 0.020689655172413793,
+      "tpr": 0.8812154696132597
+    },
+    {
+      "threshold": 0.57,
+      "fpr": 0.020689655172413793,
+      "tpr": 0.8756906077348067
+    },
+    {
+      "threshold": 0.58,
+      "fpr": 0.020689655172413793,
+      "tpr": 0.8701657458563536
+    },
+    {
+      "threshold": 0.59,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.8535911602209945
+    },
+    {
+      "threshold": 0.6,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.8397790055248618
+    },
+    {
+      "threshold": 0.61,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.8232044198895028
+    },
+    {
+      "threshold": 0.62,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.8011049723756906
+    },
+    {
+      "threshold": 0.63,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7928176795580111
+    },
+    {
+      "threshold": 0.64,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7762430939226519
+    },
+    {
+      "threshold": 0.65,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7596685082872928
+    },
+    {
+      "threshold": 0.66,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7541436464088398
+    },
+    {
+      "threshold": 0.67,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7375690607734806
+    },
+    {
+      "threshold": 0.68,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7099447513812155
+    },
+    {
+      "threshold": 0.69,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.7016574585635359
+    },
+    {
+      "threshold": 0.7,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.6795580110497238
+    },
+    {
+      "threshold": 0.71,
+      "fpr": 0.013793103448275862,
+      "tpr": 0.6629834254143646
+    },
+    {
+      "threshold": 0.72,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.6546961325966851
+    },
+    {
+      "threshold": 0.73,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.6270718232044199
+    },
+    {
+      "threshold": 0.74,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.6132596685082873
+    },
+    {
+      "threshold": 0.75,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.5966850828729282
+    },
+    {
+      "threshold": 0.76,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.5828729281767956
+    },
+    {
+      "threshold": 0.77,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.56353591160221
+    },
+    {
+      "threshold": 0.78,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.5497237569060773
+    },
+    {
+      "threshold": 0.79,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.5082872928176796
+    },
+    {
+      "threshold": 0.8,
+      "fpr": 0.006896551724137931,
+      "tpr": 0.49171270718232046
+    },
+    {
+      "threshold": 0.81,
+      "fpr": 0.0,
+      "tpr": 0.4696132596685083
+    },
+    {
+      "threshold": 0.82,
+      "fpr": 0.0,
+      "tpr": 0.45027624309392267
+    },
+    {
+      "threshold": 0.83,
+      "fpr": 0.0,
+      "tpr": 0.43646408839779005
+    },
+    {
+      "threshold": 0.84,
+      "fpr": 0.0,
+      "tpr": 0.42265193370165743
+    },
+    {
+      "threshold": 0.85,
+      "fpr": 0.0,
+      "tpr": 0.39226519337016574
+    },
+    {
+      "threshold": 0.86,
+      "fpr": 0.0,
+      "tpr": 0.3784530386740331
+    },
+    {
+      "threshold": 0.87,
+      "fpr": 0.0,
+      "tpr": 0.35911602209944754
+    },
+    {
+      "threshold": 0.88,
+      "fpr": 0.0,
+      "tpr": 0.3397790055248619
+    },
+    {
+      "threshold": 0.89,
+      "fpr": 0.0,
+      "tpr": 0.32320441988950277
+    },
+    {
+      "threshold": 0.9,
+      "fpr": 0.0,
+      "tpr": 0.30662983425414364
+    },
+    {
+      "threshold": 0.91,
+      "fpr": 0.0,
+      "tpr": 0.292817679558011
+    },
+    {
+      "threshold": 0.92,
+      "fpr": 0.0,
+      "tpr": 0.27900552486187846
+    },
+    {
+      "threshold": 0.93,
+      "fpr": 0.0,
+      "tpr": 0.26243093922651933
+    },
+    {
+      "threshold": 0.94,
+      "fpr": 0.0,
+      "tpr": 0.23480662983425415
+    },
+    {
+      "threshold": 0.95,
+      "fpr": 0.0,
+      "tpr": 0.22375690607734808
+    },
+    {
+      "threshold": 0.96,
+      "fpr": 0.0,
+      "tpr": 0.20994475138121546
+    },
+    {
+      "threshold": 0.97,
+      "fpr": 0.0,
+      "tpr": 0.20441988950276244
+    },
+    {
+      "threshold": 0.98,
+      "fpr": 0.0,
+      "tpr": 0.19337016574585636
+    },
+    {
+      "threshold": 0.99,
+      "fpr": 0.0,
+      "tpr": 0.1878453038674033
+    },
+    {
+      "threshold": 1.0,
+      "fpr": 0.0,
+      "tpr": 0.17955801104972377
+    }
+  ],
+  "category_metrics": [
+    {
+      "category": "bottle",
+      "sample_count": 59,
+      "threshold": 0.5,
+      "accuracy": 0.9491525423728814,
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "specificity": 1.0,
+      "f1": 0.9655172413793104,
+      "confusion_matrix": {
+        "tp": 42,
+        "fp": 0,
+        "tn": 14,
+        "fn": 3
+      }
+    },
+    {
+      "category": "capsule",
+      "sample_count": 94,
+      "threshold": 0.5,
+      "accuracy": 0.9468085106382979,
+      "precision": 1.0,
+      "recall": 0.935064935064935,
+      "specificity": 1.0,
+      "f1": 0.9664429530201343,
+      "confusion_matrix": {
+        "tp": 72,
+        "fp": 0,
+        "tn": 17,
+        "fn": 5
+      }
+    },
+    {
+      "category": "carpet",
+      "sample_count": 83,
+      "threshold": 0.5,
+      "accuracy": 0.963855421686747,
+      "precision": 0.9838709677419355,
+      "recall": 0.9682539682539683,
+      "specificity": 0.95,
+      "f1": 0.976,
+      "confusion_matrix": {
+        "tp": 61,
+        "fp": 1,
+        "tn": 19,
+        "fn": 2
+      }
+    },
+    {
+      "category": "leather",
+      "sample_count": 88,
+      "threshold": 0.5,
+      "accuracy": 0.9204545454545454,
+      "precision": 1.0,
+      "recall": 0.8923076923076924,
+      "specificity": 1.0,
+      "f1": 0.9430894308943091,
+      "confusion_matrix": {
+        "tp": 58,
+        "fp": 0,
+        "tn": 23,
+        "fn": 7
+      }
+    },
+    {
+      "category": "screw",
+      "sample_count": 113,
+      "threshold": 0.5,
+      "accuracy": 0.9557522123893806,
+      "precision": 0.9540229885057471,
+      "recall": 0.9880952380952381,
+      "specificity": 0.8620689655172413,
+      "f1": 0.9707602339181286,
+      "confusion_matrix": {
+        "tp": 83,
+        "fp": 4,
+        "tn": 25,
+        "fn": 1
+      }
+    },
+    {
+      "category": "transistor",
+      "sample_count": 70,
+      "threshold": 0.5,
+      "accuracy": 0.9714285714285714,
+      "precision": 0.9642857142857143,
+      "recall": 0.9642857142857143,
+      "specificity": 0.9761904761904762,
+      "f1": 0.9642857142857143,
+      "confusion_matrix": {
+        "tp": 27,
+        "fp": 1,
+        "tn": 41,
+        "fn": 1
+      }
+    }
+  ],
+  "false_positive_count": 6,
+  "false_negative_count": 19,
+  "false_positives": [
+    {
+      "category": "screw",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/022.png",
+      "type": "good",
+      "label": "saine",
+      "prediction": "anomalie",
+      "score": 0.5807392597198486,
+      "surface_pct": 0.0,
+      "mask_lost": "False"
+    },
+    {
+      "category": "screw",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/027.png",
+      "type": "good",
+      "label": "saine",
+      "prediction": "anomalie",
+      "score": 0.5261740684509277,
+      "surface_pct": 0.0,
+      "mask_lost": "False"
+    },
+    {
+      "category": "screw",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/035.png",
+      "type": "good",
+      "label": "saine",
+      "prediction": "anomalie",
+      "score": 0.7113513350486755,
+      "surface_pct": 0.0,
+      "mask_lost": "False"
+    },
+    {
+      "category": "screw",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/good/038.png",
+      "type": "good",
+      "label": "saine",
+      "prediction": "anomalie",
+      "score": 0.5149456262588501,
+      "surface_pct": 0.0,
+      "mask_lost": "False"
+    },
+    {
+      "category": "transistor",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/transistor/test/good/014.png",
+      "type": "good",
+      "label": "saine",
+      "prediction": "anomalie",
+      "score": 0.8075220584869385,
+      "surface_pct": 0.0,
+      "mask_lost": "False"
+    },
+    {
+      "category": "carpet",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/carpet/test/good/006.png",
+      "type": "good",
+      "label": "saine",
+      "prediction": "anomalie",
+      "score": 0.5091673731803894,
+      "surface_pct": 0.0,
+      "mask_lost": "False"
+    }
+  ],
+  "false_negatives": [
+    {
+      "category": "bottle",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/bottle/test/contamination/003.png",
+      "type": "contamination",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.41326969861984253,
+      "surface_pct": 2.62451171875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "bottle",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/bottle/test/contamination/019.png",
+      "type": "contamination",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.48536938428878784,
+      "surface_pct": 3.32489013671875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "bottle",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/bottle/test/contamination/020.png",
+      "type": "contamination",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4974248707294464,
+      "surface_pct": 14.9932861328125,
+      "mask_lost": "False"
+    },
+    {
+      "category": "screw",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/screw/test/scratch_head/022.png",
+      "type": "scratch_head",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.48981088399887085,
+      "surface_pct": 0.13275146484375,
+      "mask_lost": "False"
+    },
+    {
+      "category": "transistor",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/transistor/test/misplaced/002.png",
+      "type": "misplaced",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4040364921092987,
+      "surface_pct": 37.860107421875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "carpet",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/carpet/test/metal_contamination/001.png",
+      "type": "metal_contamination",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.47934824228286743,
+      "surface_pct": 0.3204345703125,
+      "mask_lost": "False"
+    },
+    {
+      "category": "carpet",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/carpet/test/thread/018.png",
+      "type": "thread",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.41791123151779175,
+      "surface_pct": 0.408935546875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/color/004.png",
+      "type": "color",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.46024417877197266,
+      "surface_pct": 0.6805419921875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/cut/002.png",
+      "type": "cut",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.3823630213737488,
+      "surface_pct": 0.09765625,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/cut/009.png",
+      "type": "cut",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4823245406150818,
+      "surface_pct": 0.16021728515625,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/cut/010.png",
+      "type": "cut",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4827879071235657,
+      "surface_pct": 0.1739501953125,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/cut/014.png",
+      "type": "cut",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4820345640182495,
+      "surface_pct": 0.3204345703125,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/glue/004.png",
+      "type": "glue",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.46734482049942017,
+      "surface_pct": 0.1678466796875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "leather",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/leather/test/glue/010.png",
+      "type": "glue",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.40075379610061646,
+      "surface_pct": 0.30670166015625,
+      "mask_lost": "False"
+    },
+    {
+      "category": "capsule",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/capsule/test/faulty_imprint/018.png",
+      "type": "faulty_imprint",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.48055392503738403,
+      "surface_pct": 0.2105712890625,
+      "mask_lost": "False"
+    },
+    {
+      "category": "capsule",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/capsule/test/faulty_imprint/019.png",
+      "type": "faulty_imprint",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4501441717147827,
+      "surface_pct": 0.16326904296875,
+      "mask_lost": "False"
+    },
+    {
+      "category": "capsule",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/capsule/test/scratch/005.png",
+      "type": "scratch",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4472571313381195,
+      "surface_pct": 0.299072265625,
+      "mask_lost": "False"
+    },
+    {
+      "category": "capsule",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/capsule/test/scratch/012.png",
+      "type": "scratch",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4951948821544647,
+      "surface_pct": 0.44708251953125,
+      "mask_lost": "False"
+    },
+    {
+      "category": "capsule",
+      "image": "/kaggle/input/datasets/ipythonx/mvtec-ad/capsule/test/scratch/017.png",
+      "type": "scratch",
+      "label": "anomalie",
+      "prediction": "saine",
+      "score": 0.4243484139442444,
+      "surface_pct": 0.4669189453125,
+      "mask_lost": "False"
+    }
+  ],
+  "pixel_summary": [
+    {
+      "category": "bottle",
+      "image_AUROC": 1.0,
+      "image_AP": 1.0,
+      "pixel_AUROC": 0.9861164040631749,
+      "pixel_AP": 0.7945059249212406,
+      "PRO": 0.9385076039411694,
+      "IoU_moyen": 0.5501009191735396,
+      "TN": 14,
+      "FP": 0,
+      "FN": 3,
+      "TP": 42
+    },
+    {
+      "category": "screw",
+      "image_AUROC": 0.9807060755336617,
+      "image_AP": 0.9924961536068502,
+      "pixel_AUROC": 0.9902118591862009,
+      "pixel_AP": 0.324209376367225,
+      "PRO": 0.9406221763164831,
+      "IoU_moyen": 0.14447293591215887,
+      "TN": 25,
+      "FP": 4,
+      "FN": 1,
+      "TP": 83
+    },
+    {
+      "category": "transistor",
+      "image_AUROC": 0.9923469387755102,
+      "image_AP": 0.9907879818594103,
+      "pixel_AUROC": 0.979655950645383,
+      "pixel_AP": 0.682533533431883,
+      "PRO": 0.9541777431215223,
+      "IoU_moyen": 0.2619712827857226,
+      "TN": 41,
+      "FP": 1,
+      "FN": 1,
+      "TP": 27
+    },
+    {
+      "category": "carpet",
+      "image_AUROC": 0.9952380952380953,
+      "image_AP": 0.9985563255152805,
+      "pixel_AUROC": 0.9895426880371444,
+      "pixel_AP": 0.5166879149016627,
+      "PRO": 0.9510677660007011,
+      "IoU_moyen": 0.3569700724419924,
+      "TN": 19,
+      "FP": 1,
+      "FN": 2,
+      "TP": 61
+    },
+    {
+      "category": "leather",
+      "image_AUROC": 1.0,
+      "image_AP": 1.0,
+      "pixel_AUROC": 0.9921522572034479,
+      "pixel_AP": 0.3907070402860597,
+      "PRO": 0.974607664129978,
+      "IoU_moyen": 0.20993041310320584,
+      "TN": 23,
+      "FP": 0,
+      "FN": 7,
+      "TP": 58
+    },
+    {
+      "category": "capsule",
+      "image_AUROC": 0.9900687547746371,
+      "image_AP": 0.9978953414030431,
+      "pixel_AUROC": 0.9897827517473509,
+      "pixel_AP": 0.43124198674237263,
+      "PRO": 0.926147450924972,
+      "IoU_moyen": 0.17254731866121364,
+      "TN": 17,
+      "FP": 0,
+      "FN": 5,
+      "TP": 72
+    }
+  ],
+  "generalization_scope": "Évaluation intra-domaine sur six catégories MVTec AD : bottle, screw, transistor, carpet, leather, capsule.",
+  "generalization_limit": "Ce résultat n’est pas une généralisation à des données industrielles personnelles ni à un autre dataset.",
+  "ablation": {
+    "performed": false,
+    "reason": "Aucune variante expérimentale de taille ou normalisation n’a été retrouvée dans les résultats."
+  }
+}

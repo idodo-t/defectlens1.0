@@ -26,7 +26,7 @@ export default function InspectionPage() {
 
   useEffect(() => {
     const rawThreshold = localStorage.getItem(THRESHOLD_KEY); const savedThreshold = rawThreshold === null ? NaN : Number(rawThreshold);
-    if (Number.isFinite(savedThreshold) && savedThreshold > 0 && savedThreshold <= 1) setThreshold(savedThreshold);
+    if (Number.isFinite(savedThreshold) && savedThreshold >= 0 && savedThreshold <= 1) setThreshold(savedThreshold);
     fetch("/api/backend/models", { cache: "no-store" }).then(async (response) => {
       if (!response.ok) throw new Error("L’API FastAPI est indisponible. Vérifiez qu’elle est lancée sur le port 8000.");
       const body = await response.json();
