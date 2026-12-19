@@ -16,7 +16,7 @@ export default function ResultPage() {
   const [record, setRecord] = useState<InspectionRecord | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [view, setView] = useState<ViewMode>("compare");
-  const [compare, setCompare] = useState(50);
+  const [compare, setCompare] = useState(100);
   const [zoom, setZoom] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
 
