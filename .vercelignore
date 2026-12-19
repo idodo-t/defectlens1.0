@@ -14,4 +14,8 @@ __pycache__
 /Dockerfile
 /Dockerfile.app
 /Dockerfile.web
-/.flake8
+/.flake8/.venv313
+/tmp_predict
+/.pytest_cache
+/.vercel
+*.log
