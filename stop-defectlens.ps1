@@ -10,4 +10,7 @@ foreach ($port in $ports) {
     }
 }
 
+Get-Process -Name cloudflared -ErrorAction SilentlyContinue |
+    ForEach-Object { Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue }
+
 Write-Host "DefectLens local arrêté."

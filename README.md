@@ -2,6 +2,50 @@
 
 Plateforme d’inspection visuelle industrielle construite autour de l’API FastAPI et du modèle PatchCore existants. L’interface Next.js apporte un espace de supervision, un parcours d’inspection, une comparaison visuelle des résultats, un historique local et des analyses calculées à partir des inspections réelles.
 
+## Démarrage rapide
+
+### Sur localhost, sur Windows
+
+1. Double-cliquez sur [`start-defectlens.bat`](start-defectlens.bat).
+2. Attendez l’ouverture des fenêtres **DefectLens API** et **DefectLens Web**.
+3. Ouvrez http://localhost:3000.
+4. Vérifiez l’API sur http://127.0.0.1:8000/health.
+
+Pour arrêter les services locaux :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\stop-defectlens.ps1
+```
+
+Pour démarrer manuellement :
+
+```powershell
+.\.venv313\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+npm run dev
+```
+
+### Sur Vercel
+
+Vercel héberge actuellement l’interface Next.js. FastAPI/PatchCore doit être accessible depuis une URL HTTPS publique.
+
+Pour une démonstration depuis cet ordinateur :
+
+1. Double-cliquez sur [`start-vercel-backend.bat`](start-vercel-backend.bat).
+2. Gardez ouvertes les fenêtres **DefectLens API** et **DefectLens Tunnel**.
+3. Dans le terminal Cloudflare, copiez l’URL `https://*.trycloudflare.com`.
+4. Dans Vercel, ajoutez ou remplacez la variable :
+   ```text
+   DEFECTLENS_API_URL=https://<nouvelle-url-cloudflare>
+   ```
+5. Redéployez l’application en Production.
+6. Vérifiez :
+   - https://defectlens1-0.vercel.app/api/backend/health
+   - https://defectlens1-0.vercel.app/api/backend/models
+
+La nouvelle URL Cloudflare peut changer à chaque redémarrage du tunnel. Tant que l’ordinateur, FastAPI et Cloudflare tournent, Vercel peut appeler PatchCore.
+
+Pour un déploiement permanent, utilisez Render, Railway ou Fly.io avec `Dockerfile`, les quatre checkpoints `models/patchcore` et au moins 4 à 8 Go de RAM. Consultez [`render.yaml`](render.yaml).
+
 ## Architecture
 
 - `app/` : application Next.js App Router, composants et routes proxy.
