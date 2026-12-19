@@ -4,17 +4,26 @@ export const runtime = "nodejs";
 export const maxDuration = 180;
 const maxBytes = 10 * 1024 * 1024;
 
-function backendUrl(path: string[]): URL | null {
+function backendUrl(request: NextRequest, path: string[]): URL | null {
   const endpoint = path.join("/");
-  if (!(["health", "models", "predict"] as string[]).includes(endpoint)) return null;
-  const base = process.env.DEFECTLENS_API_URL || process.env.API_URL || "http://127.0.0.1:8000";
-  try { return new URL(endpoint, `${base.replace(/\/+$/, "")}/`); } catch { return null; }
+  if (!(["health", "models", "predict", "method", "evaluate"] as string[]).includes(endpoint)) return null;
+  const base = process.env.DEFECTLENS_API_URL || process.env.API_URL || "";
+  if (!base) return null;
+  if (/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//i.test(`${base.replace(/\/+$/, "")}/`)) return null;
+  try {
+    const baseUrl = new URL(base);
+    const host = request.headers.get("host");
+    if (host && (baseUrl.host === host || baseUrl.host.split(":")[0] === host.split(":")[0])) return null;
+    return new URL(endpoint, `${base.replace(/\/+$/, "")}/`);
+  } catch {
+    return null;
+  }
 }
 
 async function getRoute(_request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   if (path.join("/") === "predict") return NextResponse.json({ detail: "Méthode non autorisée." }, { status: 405 });
-  const target = backendUrl(path);
+  const target = backendUrl(_request, path);
   if (!target) return NextResponse.json({ detail: "Route inconnue." }, { status: 404 });
   try {
     const response = await fetch(target, { cache: "no-store", signal: AbortSignal.timeout(8000) });
@@ -27,7 +36,7 @@ async function getRoute(_request: NextRequest, context: { params: Promise<{ path
 async function postRoute(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
   if (path.join("/") !== "predict") return NextResponse.json({ detail: "Méthode non autorisée." }, { status: 405 });
-  const target = backendUrl(path);
+  const target = backendUrl(request, path);
   if (!target) return NextResponse.json({ detail: "Route inconnue." }, { status: 404 });
   const contentLength = Number(request.headers.get("content-length") || 0);
   if (contentLength > maxBytes + 64 * 1024) return NextResponse.json({ detail: "Image trop volumineuse (maximum 10 Mo)." }, { status: 413 });

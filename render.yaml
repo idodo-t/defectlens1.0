@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: defectlens-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MODELS_DIR
+        value: /app/models/patchcore
+      - key: WARMUP
+        value: "1"

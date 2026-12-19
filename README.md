@@ -49,6 +49,18 @@ DEFECTLENS_API_URL=http://127.0.0.1:8000
 
 Redémarrer le serveur Next.js après modification de cette variable. Avec Docker Compose, l’interface Next.js est disponible sur `http://localhost:3000`, l’ancienne interface Streamlit sur `http://localhost:8501` et FastAPI sur `http://localhost:8000`.
 
+## Déploiement séparé FastAPI/Next.js
+
+Vercel héberge l’interface Next.js. Il ne fournit pas automatiquement l’inférence FastAPI/PatchCore.
+
+1. Déployer `Dockerfile` sur Render, Railway ou Fly.io avec au moins 4 à 8 Go de RAM.
+2. Conserver les checkpoints PatchCore dans `models/patchcore` sur le serveur ou les télécharger depuis un stockage privé au démarrage.
+3. Ajouter dans Vercel la variable de production `DEFECTLENS_API_URL=https://<service-backend>/`.
+4. Redéployer l’application Vercel.
+5. Vérifier `https://<service-backend>/health` puis `https://<frontend>/api/backend/health`.
+
+Le fichier `render.yaml` décrit le service FastAPI sur Render. Il n’est pas suffisant tant que les quatre checkpoints ne sont pas disponibles sur l’hôte du backend.
+
 ## Données et historique
 
 Les prédictions, scores, seuils, durées et superpositions affichés proviennent directement de l’API. L’historique et les analyses sont calculés à partir des seules réponses d’inspection enregistrées dans IndexedDB sur le navigateur actuel ; ils ne sont pas partagés entre postes.
