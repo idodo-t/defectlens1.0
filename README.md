@@ -21,6 +21,18 @@ En production, définir `NEXT_PUBLIC_SITE_URL` avec l’origine publique du site
 
 ## Démarrage local
 
+### Lancement rapide Windows
+
+Depuis la racine du projet, double-cliquez sur [`start-defectlens.bat`](start-defectlens.bat).
+
+Ce script ouvre les services FastAPI et Next.js, attend leur démarrage puis ouvre `http://localhost:3000`.
+
+Pour arrêter les services locaux :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\stop-defectlens.ps1
+```
+
 Installer les dépendances Node.js :
 
 ```powershell
