@@ -36,6 +36,17 @@ def test_predict_ok():
     assert body["heatmap_png_base64"]
 
 
+def test_stub_does_not_flag_a_flat_healthy_image_as_anomaly():
+    files = {"file": ("healthy.png", make_png(), "image/png")}
+    response = client.post(
+        "/predict",
+        files=files,
+        data={"category": "bottle", "threshold": "0.5"},
+    )
+    assert response.status_code == 200
+    assert response.json()["decision"] == "saine"
+
+
 def test_predict_empty_file():
     files = {"file": ("a.png", b"", "image/png")}
     assert client.post("/predict", files=files).status_code == 400

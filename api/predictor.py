@@ -34,9 +34,12 @@ class StubPredictor:
         blur = gray.filter(ImageFilter.GaussianBlur(8))
         diff = np.abs(np.asarray(gray, dtype=np.float32)
                       - np.asarray(blur, dtype=np.float32))
-        amap = diff / 255.0
-        score = float(min(1.0, amap.max() * 2))
-        return score, make_overlay(img, amap * 4)
+        robust_peak = float(np.percentile(diff, 95.0))
+        residual_floor = max(float(np.percentile(diff, 80.0)), 1.0)
+        local_energy = max(0.0, robust_peak - residual_floor)
+        score = float(min(1.0, local_energy / 36.0))
+        amap = np.clip((diff - residual_floor) / 36.0, 0.0, 1.0)
+        return score, make_overlay(img, amap)
 
 
 class PatchCorePredictor:
@@ -47,6 +50,8 @@ class PatchCorePredictor:
         self.models_dir = Path(models_dir)
         self.categories = [c for c in CATEGORIES
                            if (self.models_dir / f"{c}.ckpt").exists()]
+        self._cpu_dir = Path(tempfile.gettempdir()) / "defectlens_cpu_checkpoints"
+        self._cpu_dir.mkdir(parents=True, exist_ok=True)
         self._cache = {}
         self._loaded = set()
         self.dependency_error = None
@@ -72,7 +77,18 @@ class PatchCorePredictor:
     def checkpoint_for(self, category):
         if category not in self.categories:
             raise ValueError(f"Catégorie non disponible : {category}")
-        return f"{category}.ckpt"
+        source = self.models_dir / f"{category}.ckpt"
+        destination = self._cpu_dir / f"{category}.ckpt"
+        if not destination.exists() or destination.stat().st_mtime < source.stat().st_mtime:
+            import torch
+
+            checkpoint = torch.load(
+                str(source),
+                map_location="cpu",
+                weights_only=False,
+            )
+            torch.save(checkpoint, destination)
+        return str(destination)
 
     def predict(self, img, category):
         if self.dependency_error:
@@ -89,7 +105,7 @@ class PatchCorePredictor:
         try:
             img.save(path)
             ckpt = None if category in self._loaded else str(
-                self.models_dir / f"{category}.ckpt")
+                self.checkpoint_for(category))
             preds = engine.predict(
                 model=model,
                 dataset=PredictDataset(path=str(path)),

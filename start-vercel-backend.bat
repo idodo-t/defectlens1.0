@@ -8,12 +8,6 @@ start "DefectLens API" cmd /k ".\.venv313\Scripts\python.exe -m uvicorn api.main
 
 timeout /t 8 /nobreak >nul
 
-set "CLOUDFLARED=%USERPROFILE%\cloudflared.exe"
-if not exist "%CLOUDFLARED%" (
-    echo Cloudflared introuvable: %CLOUDFLARED%
-    pause
-    exit /b 1
-)
-
-start "DefectLens Tunnel" cmd /k ""%CLOUDFLARED%" tunnel --url http://127.0.0.1:8000"
+echo Demarrage du tunnel public...
+start "DefectLens Tunnel" cmd /k "npx.cmd --yes localtunnel --port 8000 --subdomain defectlens-api-salamtech"
 pause
